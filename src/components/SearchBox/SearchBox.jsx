@@ -1,6 +1,10 @@
+import { useDispatch } from 'react-redux';
+import { changeFilter } from '../../redux/filtersSlice';
 import s from './SearchBox.module.css';
 
-const SearchBox = ({ value, onFilter }) => {
+const SearchBox = () => {
+  const dispatch = useDispatch();
+
   return (
     <div className={s.searchBox}>
       <label htmlFor="search" className={s.label}>
@@ -12,8 +16,7 @@ const SearchBox = ({ value, onFilter }) => {
         type="text"
         name="search"
         id="search"
-        value={value}
-        onChange={e => onFilter(e.target.value)}
+        onChange={e => dispatch(changeFilter(e.target.value))}
       />
     </div>
   );

@@ -1,9 +1,12 @@
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import { nanoid } from 'nanoid';
 import * as Yup from 'yup';
+import { addContact } from '../../redux/contactsSlice';
+import { useDispatch } from 'react-redux';
 import s from './ContactForm.module.css';
 
-const ContactForm = ({ onAdd }) => {
+const ContactForm = () => {
+  const dispatch = useDispatch();
   const phoneRegExp = /(^\d{3}-\d{2}-\d{2}$)|(^\+\d{2}-\d{3}-\d{3}-\d{4}$)/;
 
   const phonebookSchema = Yup.object().shape({
@@ -14,13 +17,16 @@ const ContactForm = ({ onAdd }) => {
   });
 
   const handleSubmit = (values, actions) => {
-    onAdd({
-      id: nanoid(),
-      name: values.name,
-      number: values.number,
-    });
+    dispatch(
+      addContact({
+        id: nanoid(),
+        name: values.name,
+        number: values.number,
+      })
+    );
     actions.resetForm();
   };
+
   return (
     <Formik initialValues={{ name: '', number: '' }} onSubmit={handleSubmit} validationSchema={phonebookSchema}>
       <Form className={s.form}>
